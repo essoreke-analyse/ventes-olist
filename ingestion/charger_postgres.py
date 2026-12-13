@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -22,6 +23,14 @@ import psycopg
 from dotenv import load_dotenv
 
 RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE))
+from outils.journal import Execution, configurer, duree, etape  # noqa: E402
+
+log = configurer("ingestion")
+
+
+def nb(x: int) -> str:
+    return f"{x:,}".replace(",", " ")
 DOSSIER_DONNEES = RACINE / "data"
 RAPPORT = RACINE / "docs" / "rapport_ingestion.md"
 SCHEMA = "brut"
@@ -79,6 +88,7 @@ def empreinte(chemin: Path) -> str:
 def controler(table: str, fichier: str, colonnes: list[str], cle: list[str]) -> dict:
     """Contrôles avant chargement. Lève ErreurBloquante si le fichier est inutilisable."""
     chemin = DOSSIER_DONNEES / fichier
+    log.debug(f"{fichier} : lecture et contrôles")
     if not chemin.exists():
         raise ErreurBloquante(f"fichier absent : {chemin}")
     try:
@@ -96,16 +106,25 @@ def controler(table: str, fichier: str, colonnes: list[str], cle: list[str]) -> 
                 "vides": {c: int((df[c].str.strip() == "").sum()) for c in colonnes}}
     if cle:
         resultat["doublons_cle"] = int(df.duplicated(subset=cle).sum())
+    vides = sum(v > 0 for v in resultat["vides"].values())
+    log.info(f"  {fichier:<42} {nb(len(df)):>9} lignes, colonnes conformes, UTF-8")
+    if resultat["doublons_cle"]:
+        log.warning(f"  {table} : {nb(resultat['doublons_cle'])} doublons sur la clé {', '.join(cle)} (traités dans dbt)")
+    if resultat["lignes_dupliquees"]:
+        log.warning(f"  {table} : {nb(resultat['lignes_dupliquees'])} lignes identiques (traitées dans dbt)")
+    if vides:
+        log.debug(f"  {table} : valeurs vides dans {vides} colonne(s) : {[c for c, v in resultat['vides'].items() if v]}")
     return resultat
 
 
 def charger(conn: psycopg.Connection, table: str, fichier: str, colonnes: list[str]) -> int:
-    """Recrée la table brute (tout en texte) et y copie le fichier. Renvoie le nombre de lignes en base."""
+    """Vide la table brute (tout en texte) et y copie le fichier. Renvoie le nombre de lignes en base.
+    On vide la table au lieu de la supprimer : les vues dbt qui en dépendent restent en place."""
     chemin = DOSSIER_DONNEES / fichier
     cols_sql = ", ".join(f'"{c}" text' for c in colonnes)
     with conn.cursor() as cur:
-        cur.execute(f'drop table if exists {SCHEMA}."{table}"')
-        cur.execute(f'create table {SCHEMA}."{table}" ({cols_sql})')
+        cur.execute(f'create table if not exists {SCHEMA}."{table}" ({cols_sql})')
+        cur.execute(f'truncate table {SCHEMA}."{table}"')
         liste = ", ".join(f'"{c}"' for c in colonnes)
         # les chaînes vides deviennent NULL : c'est dbt qui décidera de leur traitement
         with cur.copy(f'copy {SCHEMA}."{table}" ({liste}) from stdin with (format csv, header true)') as copie:
@@ -144,33 +163,38 @@ def main() -> int:
     load_dotenv(RACINE / ".env")
     debut = datetime.now()
     csv.field_size_limit(10_000_000)
+    try:
+        with Execution("ingestion", log) as ex:
+            resultats = []
+            with etape(log, "Contrôles des 9 fichiers avant chargement"):
+                for table, (fichier, colonnes, cle) in FICHIERS.items():
+                    resultats.append(controler(table, fichier, colonnes, cle))
 
-    resultats = []
-    for table, (fichier, colonnes, cle) in FICHIERS.items():
-        try:
-            resultats.append(controler(table, fichier, colonnes, cle))
-        except ErreurBloquante as e:
-            print(f"ERREUR, rien n'a été chargé : {e}")
-            return 1
-    print("Contrôles avant chargement : OK pour les 9 fichiers.")
+            # psycopg lit PGHOST, PGPORT, PGUSER, PGPASSWORD et PGDATABASE dans l'environnement
+            with etape(log, f"Chargement dans PostgreSQL (schéma {SCHEMA})"):
+                with psycopg.connect() as conn:
+                    with conn.cursor() as cur:
+                        cur.execute(f"create schema if not exists {SCHEMA}")
+                    for r in resultats:
+                        fichier, colonnes, _ = FICHIERS[r["table"]]
+                        t0 = time.perf_counter()
+                        r["en_base"] = charger(conn, r["table"], fichier, colonnes)
+                        if r["en_base"] != r["lignes"]:
+                            conn.rollback()
+                            raise ErreurBloquante(f"{r['table']} a {r['en_base']} lignes en base pour {r['lignes']} dans le fichier")
+                        log.info(f"  {SCHEMA}.{r['table']:<22} {nb(r['en_base']):>9} lignes, même nombre que le fichier "
+                                 f"({duree(time.perf_counter() - t0)})")
+                        ex.lignes += r["en_base"]
+                    conn.commit()
 
-    # psycopg lit PGHOST, PGPORT, PGUSER, PGPASSWORD et PGDATABASE dans l'environnement
-    with psycopg.connect() as conn:
-        with conn.cursor() as cur:
-            cur.execute(f"create schema if not exists {SCHEMA}")
-        for r in resultats:
-            fichier, colonnes, _ = FICHIERS[r["table"]]
-            r["en_base"] = charger(conn, r["table"], fichier, colonnes)
-            etat = "OK" if r["en_base"] == r["lignes"] else "ÉCART"
-            print(f"  {r['table']:<22} {r['en_base']:>9,} lignes  {etat}".replace(",", " "))
-            if r["en_base"] != r["lignes"]:
-                conn.rollback()
-                print(f"ERREUR : {r['table']} a {r['en_base']} lignes en base pour {r['lignes']} dans le fichier.")
-                return 1
-        conn.commit()
-
-    ecrire_rapport(resultats, debut)
-    print(f"Chargement terminé. Rapport : {RAPPORT.relative_to(RACINE)}")
+            with etape(log, "Écriture du rapport d'ingestion"):
+                ecrire_rapport(resultats, debut)
+                log.info(f"  Rapport : {RAPPORT.relative_to(RACINE)}")
+    except ErreurBloquante as e:
+        log.error(f"Rien n'a été validé dans la base : {e}")
+        return 1
+    except Exception:
+        return 1
     return 0
 
 

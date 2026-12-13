@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import itertools
 import logging
+import sys
+import time
 import warnings
 from datetime import datetime
 from pathlib import Path
@@ -40,6 +42,10 @@ from export_excel import ecrire_excel
 warnings.filterwarnings("ignore")
 
 RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE))
+from outils.journal import Execution, configurer, duree, etape  # noqa: E402
+
+log = configurer("prevision")
 RAPPORT = RACINE / "docs" / "rapport_prevision.md"
 EXCEL = RACINE / "resultats" / "previsions_ventes.xlsx"
 HORIZON = 14          # jours prévus à chaque fois
@@ -194,9 +200,10 @@ def valider(df, cal, indicateur):
     lignes, reglages = [], {}
     for nom, (f, configs) in MODELES.items():
         # 1. réglage : chaque configuration est évaluée sur les fenêtres de sélection seulement
+        t0 = time.perf_counter()
         if len(configs) > 1:
             scores = []
-            for p in configs:
+            for k, p in enumerate(configs, 1):
                 reel, prevu = [], []
                 for _, debut, phase in fenetres(df):
                     if phase != "Sélection":
@@ -204,17 +211,24 @@ def valider(df, cal, indicateur):
                     jours, prev, _ = prevoir_fenetre(f, y, debut, cal, p)
                     reel += list(y.loc[jours]); prevu += list(prev)
                 scores.append(wape(reel, prevu))
+                log.info(f"    {nom} : réglage {k}/{len(configs)} ({decrire(nom, p)}) : WAPE de sélection {pct(scores[-1])}")
             p = configs[int(np.argmin(scores))]
         else:
             p = configs[0]
         reglages[nom] = p
         # 2. prévisions de toutes les fenêtres avec le réglage retenu
-        for _, debut, phase in fenetres(df):
+        for i, debut, phase in fenetres(df):
             jours, prev, origine = prevoir_fenetre(f, y, debut, cal, p)
+            detail = f"    {nom} : fenêtre {i + 1}/{FENETRES} ({phase}, {jours[0]:%d/%m} au {jours[-1]:%d/%m}) : WAPE {pct(wape(y.loc[jours], prev))}"
+            if nom == "ARIMA automatique":   # le plus lent : on montre chaque fenêtre et les ordres choisis
+                o, so = arima_auto.derniers_ordres
+                log.info(f"{detail} ; ordres choisis par AIC : {o} x {so}")
+            else:
+                log.debug(detail)
             lignes.append(pd.DataFrame({"date_cible": jours, "modele": nom, "phase": phase, "origine": origine,
                                         "horizon": np.arange(1, HORIZON + 1), "valeur_reelle": y.loc[jours].to_numpy(),
                                         "valeur_prevue": prev}))
-        print(f"    {nom:<30} réglage : {decrire(nom, p)}")
+        log.info(f"  {nom:<30} prêt en {duree(time.perf_counter() - t0)} ; réglage retenu : {decrire(nom, p)}")
     return pd.concat(lignes, ignore_index=True), reglages
 
 
@@ -345,11 +359,16 @@ def ecrire_rapport(evaluation: pd.DataFrame, intervalles: dict, debut_calcul: da
 def main() -> None:
     load_dotenv(RACINE / ".env")
     debut_calcul = datetime.now().replace(microsecond=0)
-    with psycopg.connect() as conn:
-        df, cal, familles = lire_donnees(conn)
+    with Execution("prevision", log) as ex, psycopg.connect() as conn:
+        with etape(log, "Lecture des ventes quotidiennes et du calendrier"):
+            df, cal, familles = lire_donnees(conn)
+            log.info(f"  {len(df)} jours, du {df.index[0]:%d/%m/%Y} au {df.index[-1]:%d/%m/%Y} ; "
+                     f"{int(cal['ferie'].sum())} jours fériés et {int(cal['evenement_commercial'].sum())} événements commerciaux")
+            if (df["commandes"] == 0).any():
+                log.warning(f"  {int((df['commandes'] == 0).sum())} jour(s) sans aucune commande dans la période")
         evals, prevs, par_famille, intervalles = [], [], [], {}
         for ind, lib in INDICATEURS.items():
-            print(f"{lib} : réglage et validation de {len(MODELES)} modèles…")
+          with etape(log, f"{lib} : réglage et validation de {len(MODELES)} modèles sur {FENETRES} fenêtres de {HORIZON} jours"):
             val, reglages = valider(df, cal, ind)
             sel, test = scores(val, "Sélection"), scores(val, "Test")
             classement = sel.sort_values("wape")
@@ -364,8 +383,12 @@ def main() -> None:
                 evals.append((lib, nom, decrire(nom, reglages[nom]), round(sel.loc[nom, "wape"], 4), round(r["wape"], 4),
                               round(r["wape_semaine"], 4), round(r["mase"], 3), round(r["mae"], 2), round(r["rmse"], 2),
                               round(r["biais"], 2), rang, nom == retenu, debut_calcul))
-            print(f"  Retenu : {retenu}. Test : WAPE {test.loc[retenu, 'wape']:.1%} par jour, "
-                  f"{test.loc[retenu, 'wape_semaine']:.1%} par semaine, MASE {test.loc[retenu, 'mase']:.2f}.")
+            log.info(f"  Classement sur la sélection : {', '.join(f'{m} ({pct(w)})' for m, w in classement['wape'].items())}")
+            log.info(f"  Modèle retenu : {retenu} ; sur le test : WAPE {pct(test.loc[retenu, 'wape'])} par jour, "
+                     f"{pct(test.loc[retenu, 'wape_semaine'])} par semaine, MASE {test.loc[retenu, 'mase']:.2f}".replace(".", ","))
+            log.info(f"  Intervalle à 80 % : {bas:.2f} à {haut:.2f} fois la prévision ; couverture sur le test : {pct(couv)}".replace(".", ","))
+            if couv < NIVEAU - 0.1:
+                log.warning(f"  L'intervalle est trop étroit sur le test ({pct(couv)} au lieu de {NIVEAU:.0%})".replace("%)", " %)"))
 
             val["retenu"] = val["modele"] == retenu
             val["borne_basse"] = np.where(val["retenu"], val["valeur_prevue"] * bas, np.nan)
@@ -375,6 +398,8 @@ def main() -> None:
             f, _ = MODELES[retenu]
             jours = pd.date_range(df.index[-1] + pd.Timedelta(days=1), periods=HORIZON, freq="D")
             p = np.clip(f(df[ind], jours, cal, reglages[retenu]), 0, None)
+            log.info(f"  Prévision du {jours[0]:%d/%m/%Y} au {jours[-1]:%d/%m/%Y} : {nombre(p.sum())} au total, "
+                     f"{nombre(p.mean())} par jour en moyenne")
             futur = pd.DataFrame({"date_cible": jours, "modele": retenu, "phase": "Futur", "origine": df.index[-1],
                                   "horizon": np.arange(1, HORIZON + 1), "valeur_reelle": np.nan, "valeur_prevue": p,
                                   "retenu": True, "borne_basse": p * bas_f, "borne_haute": p * haut_f})
@@ -395,12 +420,19 @@ def main() -> None:
         base["origine"] = pd.to_datetime(base["origine"]).dt.date
         evaluation = pd.DataFrame(evals, columns=["indicateur", "modele", "reglage", "wape_selection", "wape", "wape_semaine",
                                                   "mase", "mae", "rmse", "biais", "rang", "retenu", "date_calcul"])
-        ecrire_base(conn, evaluation, base)
-    ecrire_rapport(evaluation, intervalles, debut_calcul)
-    EXCEL.parent.mkdir(exist_ok=True)
-    ecrire_excel(EXCEL, previsions, evaluation, pd.concat(par_famille, ignore_index=True), cal, intervalles, debut_calcul)
-    print(f"Écrit : {len(base)} prévisions dans PostgreSQL, docs/rapport_prevision.md et resultats/previsions_ventes.xlsx")
+        with etape(log, "Écriture dans PostgreSQL (schéma prevision)"):
+            ecrire_base(conn, evaluation, base)
+            log.info(f"  prevision.previsions : {len(base)} lignes ; prevision.evaluation : {len(evaluation)} lignes")
+            ex.lignes = len(base)
+        with etape(log, "Écriture du rapport et du classeur Excel"):
+            ecrire_rapport(evaluation, intervalles, debut_calcul)
+            EXCEL.parent.mkdir(exist_ok=True)
+            ecrire_excel(EXCEL, previsions, evaluation, pd.concat(par_famille, ignore_index=True), cal, intervalles, debut_calcul)
+            log.info(f"  {RAPPORT.relative_to(RACINE)} et {EXCEL.relative_to(RACINE)}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        sys.exit(1)   # le détail de l'erreur est déjà dans le journal

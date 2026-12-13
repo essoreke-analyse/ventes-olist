@@ -1,6 +1,6 @@
 # Rapport d'ingestion
 
-*Généré automatiquement par `ingestion/charger_postgres.py` le 13/12/2026 à 13:10.*
+*Généré automatiquement par `ingestion/charger_postgres.py` le 13/12/2026 à 22:56.*
 
 | Table | Fichier | Lignes CSV | Lignes en base | Doublons de clé | Lignes identiques | Empreinte |
 |---|---|---:|---:|---:|---:|---|

@@ -22,3 +22,6 @@ transformation/dbt_packages/
 powerbi/*.pbix
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+
+# Journaux d'exécution (un fichier par lancement)
+logs/

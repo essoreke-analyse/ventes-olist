@@ -1,6 +1,6 @@
 # Rapport de prévision
 
-*Généré par `prevision/prevoir.py` le 13/12/2026 à 22:03. Toutes les prévisions sont aussi dans `resultats/previsions_ventes.xlsx`.*
+*Généré par `prevision/prevoir.py` le 13/12/2026 à 22:57. Toutes les prévisions sont aussi dans `resultats/previsions_ventes.xlsx`.*
 
 ## Méthode
 

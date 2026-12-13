@@ -72,6 +72,24 @@ Tableaux complets dans [`docs/rapport_prevision.md`](docs/rapport_prevision.md),
 
 La première version de la prévision annonçait 3 000 R$ de ventes par jour au lieu d'environ 25 000. En remontant la série, on voit que les commandes, stables autour de 250 par jour, **chutent à partir du 22 août 2018 jusqu'à zéro le 30 août**. Ce n'est pas une baisse de l'activité, mais la fin de l'extraction des données. Les modèles apprenaient cette fausse chute. L'analyse s'arrête donc au **21 août 2018**, dernier jour aux données complètes, et la décision est consignée dans le journal de qualité.
 
+## Journal d'exécution
+
+Chaque script raconte ce qu'il fait, étape par étape, au lieu de rester silencieux :
+
+```
+2026-12-13 22:48:21 | INFO    | ingestion  |   olist_orders_dataset.csv          99 441 lignes, colonnes conformes, UTF-8
+2026-12-13 22:48:21 | WARNING | ingestion  |   avis : 814 doublons sur la clé review_id (traités dans dbt)
+2026-12-13 22:49:33 | INFO    | prevision  |   Modèle retenu : Gradient boosting (LightGBM) ; sur le test : WAPE 25,7 % par jour
+2026-12-13 22:49:33 | WARNING | prevision  |   L'intervalle est trop étroit sur le test (64,3 % au lieu de 80 %)
+```
+
+- **Niveaux** : `INFO` pour le déroulé, `WARNING` pour une anomalie qui n'arrête pas le traitement, `ERROR` pour un échec (avec le détail complet de l'erreur). `NIVEAU_LOG=DEBUG` affiche aussi chaque fenêtre de validation de chaque modèle.
+- **Chaque étape est chronométrée**, et chaque lancement se termine par un résumé : succès ou échec, durée, lignes traitées.
+- **Un fichier par lancement** dans `logs/` (non publié), pour relire après coup ce qui s'est passé.
+- **Une table d'audit** `suivi.executions` dans PostgreSQL : script, début, fin, durée, statut, lignes traitées, message d'erreur et nom du fichier de log.
+
+Code commun dans [`outils/journal.py`](outils/journal.py). dbt garde ses propres journaux dans `transformation/logs/`.
+
 ## Installation
 
 ```powershell
