@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../ventes_olist.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

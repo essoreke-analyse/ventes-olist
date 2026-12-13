@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 795.37526621223924,
+            "y": 436.37714069584467
+          },
+          "nodeIndex": "calendrier",
+          "nodeLineageTag": "b8136b38-d28c-4c35-9c7a-42d78397478b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 507.27021660484223,
+            "y": 211.12625222772988
+          },
+          "nodeIndex": "clients",
+          "nodeLineageTag": "5670dce7-b5b5-4116-af9b-1e960c0eea63",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 521.37526621223913,
+            "y": 630.800167446952
+          },
+          "nodeIndex": "commandes",
+          "nodeLineageTag": "a8ec3a6c-4437-472c-a5ae-bf5ec5eb3c37",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 231.55950742333175,
+            "y": 962.75428139168935
+          },
+          "nodeIndex": "etats",
+          "nodeLineageTag": "8ce0c55b-4207-4e6a-a5b7-d3b7df95c8f8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 218.12576851261548,
+            "y": 355.73627433229649
+          },
+          "nodeIndex": "lignes_commande",
+          "nodeLineageTag": "c75aa54f-37bc-4248-9f8c-1136cfab33bc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 160.89130245406909,
+            "y": -10
+          },
+          "nodeIndex": "produits",
+          "nodeLineageTag": "53658575-c722-4bcf-9016-d35cf2c4b481",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10,
+            "y": 708.11096049373737
+          },
+          "nodeIndex": "vendeurs",
+          "nodeLineageTag": "8c6edbb8-120e-4948-99c7-f0ccdf573acc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1079.3752662122392,
+            "y": 462.37714069584467
+          },
+          "nodeIndex": "ventes_quotidiennes",
+          "nodeLineageTag": "ece6a5e2-6d68-4f80-97b4-9c367a0f13da",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1353.3752662122392,
+            "y": 436.37714069584467
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "1f922fab-c6ab-405c-84ab-b8d780f94450",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

@@ -1,0 +1,2438 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"clients\",\"calendrier\",\"etats\",\"produits\",\"vendeurs\",\"commandes\",\"lignes_commande\",\"ventes_quotidiennes\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.138.782.0 (24.11)"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "fr-FR",
+    "cultures": [
+      {
+        "name": "fr-FR",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "table_mesures.ca_moyen_par_client": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "CA moyen par client"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "sur toute la période": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "CA moyen par client": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.chiffre_daffaires": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Chiffre d'affaires"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "de chiffre d'affaires": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Chiffre d'affaires": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.chiffre_daffaires_perdu": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Chiffre d'affaires perdu"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "montant payé": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "CA perdu": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.clients": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Clients"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "ayant au moins une commande": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Clients": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.clients_acheteurs": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Clients acheteurs"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "clients": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.commandes": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Commandes"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "commandes": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.commandes_perdues": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Commandes perdues"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "annulées ou indisponibles": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Commandes perdues": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.commandes_perdues_articles_connus": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Commandes perdues (articles connus)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Commandes perdues": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.délai_médian": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Délai médian"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "entre l'achat et la livraison": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Délai médian": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.note_moyenne": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Note moyenne"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "note moyenne sur 5": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "sur 5": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Note moyenne": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.panier_moyen": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Panier moyen"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "panier moyen": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_dacheteurs_uniques": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part d'acheteurs uniques"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des clients": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_davis_négatifs": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part d'avis négatifs"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "notes de 1 ou 2 sur 5": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Avis négatifs": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_des_commandes_perdues": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part des commandes perdues"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Part des commandes perdues": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_des_pertes_sans_article": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part des pertes sans article"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des commandes perdues": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_du_ca_perdu": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part du CA perdu"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "du chiffre d'affaires total": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.taux_de_retard": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Taux de retard"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des commandes livrées": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Taux de retard": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.taux_de_réachat": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Taux de réachat"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "au moins deux commandes": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Clients qui reviennent": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "8d8123d4-cbb0-49b5-b2ea-0f3d7b24b5e2",
+        "fromColumn": "jour_achat",
+        "fromTable": "commandes",
+        "toColumn": "jour",
+        "toTable": "calendrier"
+      },
+      {
+        "name": "4f6873b8-1679-411b-84f9-8a001e86103d",
+        "fromColumn": "id_client",
+        "fromTable": "commandes",
+        "toColumn": "id_client",
+        "toTable": "clients"
+      },
+      {
+        "name": "21a8df86-c036-4743-bd6c-4d034c7bc100",
+        "fromColumn": "code_etat",
+        "fromTable": "commandes",
+        "toColumn": "code_etat",
+        "toTable": "etats"
+      },
+      {
+        "name": "20738801-a460-4ae7-be17-ac68d057d204",
+        "fromColumn": "id_commande",
+        "fromTable": "lignes_commande",
+        "toColumn": "id_commande",
+        "toTable": "commandes"
+      },
+      {
+        "name": "a6be9021-a3b8-4c84-b527-7622c993d9dd",
+        "fromColumn": "id_produit",
+        "fromTable": "lignes_commande",
+        "toColumn": "id_produit",
+        "toTable": "produits"
+      },
+      {
+        "name": "212da314-913f-44ba-8c25-fe4770487a9d",
+        "fromColumn": "id_vendeur",
+        "fromTable": "lignes_commande",
+        "toColumn": "id_vendeur",
+        "toTable": "vendeurs"
+      },
+      {
+        "name": "1cae4f37-a4d5-428f-8f1a-8586fe40a92d",
+        "fromColumn": "jour",
+        "fromTable": "ventes_quotidiennes",
+        "toColumn": "jour",
+        "toTable": "calendrier"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "clients",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_client",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ff5c207d-833c-4940-b583-3eea3bc110ec",
+            "sourceColumn": "id_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "code_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ef92dcd5-b777-4e11-b2dc-a830444b5e48",
+            "sourceColumn": "code_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premiere_commande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "76f91331-6689-4406-b16b-da76ccc252a5",
+            "sourceColumn": "premiere_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "derniere_commande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "cf6e8e03-84a4-4071-a44e-73c8f34a0cd4",
+            "sourceColumn": "derniere_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nombre_commandes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "43e1ae5f-5752-40b7-8cea-517677731ec6",
+            "sourceColumn": "nombre_commandes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "chiffre_affaires",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "e2f1ec2f-30d4-42d9-978b-3674229764ed",
+            "sourceColumn": "chiffre_affaires",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "recence_jours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "db90828c-0b40-413b-8077-87f538bdf9d4",
+            "sourceColumn": "recence_jours",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "score_recence",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "94214114-cd6a-4e94-994a-0d69ceaf5311",
+            "sourceColumn": "score_recence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score_frequence",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b59a9025-ba4c-43d7-a453-b0d93db29b44",
+            "sourceColumn": "score_frequence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "score_montant",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "355fb42d-6b34-4e6a-80b7-c5c34459c5b4",
+            "sourceColumn": "score_montant",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "est_revenu",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "928cb281-9cd6-43dd-a768-00e3ed8bab7d",
+            "sourceColumn": "est_revenu",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premiere_en_retard",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "4f27733a-e0fb-4d34-962b-7d42d35befde",
+            "sourceColumn": "premiere_en_retard",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premiere_note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e5107e10-a581-4401-b6ae-eb176a55ac0d",
+            "sourceColumn": "premiere_note",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premier_delai_jours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "412d35f4-ff88-4caf-9024-d23cb34c4d9f",
+            "sourceColumn": "premier_delai_jours",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "segment",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "15b870de-29e0-4be1-9c70-ea2494c17956",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premiere_livraison",
+            "dataType": "string",
+            "expression": "SWITCH ( TRUE (), ISBLANK ( clients[premiere_en_retard] ), \"Non livrée\", clients[premiere_en_retard], \"En retard\", \"À l'heure\" )",
+            "isDataTypeInferred": true,
+            "lineageTag": "46ed2dcf-ff6f-4d64-a882-9ffa67add314",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "premiere_note_libelle",
+            "dataType": "string",
+            "expression": "IF ( ISBLANK ( clients[premiere_note] ), \"Sans avis\", FORMAT ( clients[premiere_note], \"0\" ) & \" / 5\" )",
+            "isDataTypeInferred": true,
+            "lineageTag": "f62507a4-28cc-4f4b-9dec-92b0bd7b457d",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "5670dce7-b5b5-4116-af9b-1e960c0eea63",
+        "partitions": [
+          {
+            "name": "marts dim_clients",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_dim_clients = Source{[Schema=\"marts\",Item=\"dim_clients\"]}[Data]",
+                "in",
+                "    marts_dim_clients"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "calendrier",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "isKey": true,
+            "lineageTag": "6e7fc3c0-582a-48c3-934d-18c4b7b9cebb",
+            "sourceColumn": "jour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "7d68984b-2562-44fd-a960-5ecf3eeaa034",
+            "sourceColumn": "annee",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "aade1f1a-e889-464b-bd08-c826890a142e",
+            "sourceColumn": "mois",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "libelle_mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9b8d6097-2fa6-452f-a58a-b87e5959bcdc",
+            "sortByColumn": "debut_mois",
+            "sourceColumn": "libelle_mois",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "debut_mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "2afeb8f8-459e-4aa0-b211-2d355b6e6512",
+            "sourceColumn": "debut_mois",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "debut_semaine",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "6d3a5db6-959c-40ee-ab35-90aa7ed3819b",
+            "sourceColumn": "debut_semaine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "numero_jour_semaine",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5db3d915-0c4a-43f0-b3c6-3a12587488de",
+            "sourceColumn": "numero_jour_semaine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jour_semaine",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c8a27520-3227-47a4-b3f8-3490e1f0d5cf",
+            "sortByColumn": "numero_jour_semaine",
+            "sourceColumn": "jour_semaine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_end",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "b8bd9d58-f166-48f8-8bc1-dbceff650cfb",
+            "sourceColumn": "week_end",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ferie",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "650d57b5-73e9-4a57-9714-28ae0f896611",
+            "sourceColumn": "ferie",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "evenement_commercial",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "ec2ce181-d0e3-485c-8a32-a2c0a0d2d0d3",
+            "sourceColumn": "evenement_commercial",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "evenement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4bc69ea9-a094-49f4-ac9b-97428db03c62",
+            "sourceColumn": "evenement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dans_periode_analyse",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "e078b156-5a7d-43f9-bc8a-4c5357f4a2cc",
+            "sourceColumn": "dans_periode_analyse",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "b8136b38-d28c-4c35-9c7a-42d78397478b",
+        "partitions": [
+          {
+            "name": "marts dim_date",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_dim_date = Source{[Schema=\"marts\",Item=\"dim_date\"]}[Data]",
+                "in",
+                "    marts_dim_date"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "etats",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "code_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "00d2808a-c739-4c25-bb18-f962d416c548",
+            "sourceColumn": "code_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2b92b545-c88f-4054-a157-5bf211d62ee8",
+            "sourceColumn": "nom_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9e566f7c-6f94-4a3c-92ef-eb8d9f3234ff",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "8354b26b-dd7c-4878-8202-a78e5c9d3ad2",
+            "sourceColumn": "latitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "longitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "32c80d37-2ca4-450b-8592-5e6d8df88f28",
+            "sourceColumn": "longitude",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "8ce0c55b-4207-4e6a-a5b7-d3b7df95c8f8",
+        "partitions": [
+          {
+            "name": "marts dim_etats",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_dim_etats = Source{[Schema=\"marts\",Item=\"dim_etats\"]}[Data]",
+                "in",
+                "    marts_dim_etats"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "produits",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_produit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cae7e1b6-ff18-438f-82f8-88ab4a680535",
+            "sourceColumn": "id_produit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c44732a8-d697-45f4-b91d-cccd2febf40d",
+            "sourceColumn": "categorie",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "famille",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b14a26b8-5165-463a-817e-e3aaf61654df",
+            "sourceColumn": "famille",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nombre_photos",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b237b382-9691-48f6-851f-fe1957fdcae7",
+            "sourceColumn": "nombre_photos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "poids_g",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "7c654620-5991-4c24-8988-ceaffe24919b",
+            "sourceColumn": "poids_g",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "53658575-c722-4bcf-9016-d35cf2c4b481",
+        "partitions": [
+          {
+            "name": "marts dim_produits",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_dim_produits = Source{[Schema=\"marts\",Item=\"dim_produits\"]}[Data]",
+                "in",
+                "    marts_dim_produits"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "vendeurs",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_vendeur",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "69ed346f-c0c1-4cd7-80c7-c366eef068e5",
+            "sourceColumn": "id_vendeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ville",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "298ee2d4-03e8-4ca0-bd16-4f0b7879d0c3",
+            "sourceColumn": "ville",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "code_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6ac588fe-2a08-46a5-acae-c4bf1c05c0b8",
+            "sourceColumn": "code_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "51cd0a90-0243-4454-b57d-18dab1525173",
+            "sourceColumn": "nom_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "35f015f7-54ab-46eb-b498-f8334b92116f",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "8c6edbb8-120e-4948-99c7-f0ccdf573acc",
+        "partitions": [
+          {
+            "name": "marts dim_vendeurs",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_dim_vendeurs = Source{[Schema=\"marts\",Item=\"dim_vendeurs\"]}[Data]",
+                "in",
+                "    marts_dim_vendeurs"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "commandes",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_commande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "284668ae-f0fa-4412-8a18-c198f63e4f32",
+            "sourceColumn": "id_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_client",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "88bc12f0-376b-414e-b4de-3bc7b7611eea",
+            "sourceColumn": "id_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "code_etat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7d731f15-a1cf-48fb-bcdc-bd68cf61ab1a",
+            "sourceColumn": "code_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_achat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "78241064-9d82-461c-ac31-f06aa27014a8",
+            "sourceColumn": "date_achat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jour_achat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "a4a1e162-9617-4e9a-96d5-a5f870167603",
+            "sourceColumn": "jour_achat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_livraison",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "400cd43f-0f38-4438-a94f-e58f467b6ee0",
+            "sourceColumn": "date_livraison",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_livraison_promise",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "87dab780-a510-499e-b6ed-f17c2aa190ee",
+            "sourceColumn": "date_livraison_promise",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "statut",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "bbc121d9-cf76-4164-8308-917ff5487111",
+            "sourceColumn": "statut",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "statut_groupe",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8a688ce1-9be0-4fc6-8388-2f82e2da1dd0",
+            "sourceColumn": "statut_groupe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nombre_articles",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e47644fd-bcc0-4227-b2c9-d5f5f9b9ba71",
+            "sourceColumn": "nombre_articles",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "chiffre_affaires",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "57881fcc-c7bb-48f6-87eb-1b5bce35217f",
+            "sourceColumn": "chiffre_affaires",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "frais_port",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "1ff5857d-8d36-4563-a8b9-45efd9a916f8",
+            "sourceColumn": "frais_port",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "montant_paye",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "5eac9841-302c-4cb8-865d-0512973cd51f",
+            "sourceColumn": "montant_paye",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "chiffre_affaires_perdu",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "e2d458b4-7832-4e26-bde4-bc6e613b947b",
+            "sourceColumn": "chiffre_affaires_perdu",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "delai_livraison_jours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "ebba68ca-d064-43d1-a079-b36a25df551c",
+            "sourceColumn": "delai_livraison_jours",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "retard_jours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "75c9193d-0913-46dc-ad07-086d39e43706",
+            "sourceColumn": "retard_jours",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "en_retard",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "e0334bd7-6c39-46fa-959f-3c516b3cdcd8",
+            "sourceColumn": "en_retard",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "fb799da8-e0e8-4726-a9b6-183362e4deec",
+            "sourceColumn": "note",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avis_negatif",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "0154c4a1-b48d-4881-b552-563c973678a3",
+            "sourceColumn": "avis_negatif",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "a_commentaire",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "1a3389a2-8c43-4c81-af6d-7d41b4a112e0",
+            "sourceColumn": "a_commentaire",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rang_commande_client",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "fb96c429-90e7-40ab-9cf5-8afdd0b922a9",
+            "sourceColumn": "rang_commande_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "premiere_commande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "4219dedb-cfb3-448c-b134-f5d3d73da845",
+            "sourceColumn": "premiere_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "client_recurrent",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "9b9f7615-390b-4cda-8b1d-d9e9ac588806",
+            "sourceColumn": "client_recurrent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "a_des_articles",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "8456c74e-caa7-4a2b-a6e5-3d1ef621937e",
+            "sourceColumn": "a_des_articles",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ecart_paiement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "ec1c2de4-2e42-4b22-8c50-1f75764ee162",
+            "sourceColumn": "ecart_paiement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dates_incoherentes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "eae965ef-ef81-4ade-a344-0aa29667d3f3",
+            "sourceColumn": "dates_incoherentes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dans_periode_analyse",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "5aa04999-132c-44b3-98a0-f9a083c1e229",
+            "sourceColumn": "dans_periode_analyse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "livraison",
+            "dataType": "string",
+            "expression": "SWITCH ( TRUE (), ISBLANK ( commandes[en_retard] ), \"Non livrée\", commandes[en_retard], \"En retard\", \"À l'heure\" )",
+            "isDataTypeInferred": true,
+            "lineageTag": "88c94185-d954-4c2c-880a-94dd37f3ae11",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "statut_fr",
+            "dataType": "string",
+            "expression": "SWITCH ( commandes[statut], \"delivered\", \"Livrée\", \"shipped\", \"Expédiée\", \"canceled\", \"Annulée\", \"unavailable\", \"Indisponible\", \"invoiced\", \"Facturée\", \"processing\", \"En préparation\", \"created\", \"Créée\", \"approved\", \"Validée\", commandes[statut] )",
+            "isDataTypeInferred": true,
+            "lineageTag": "49c179f3-0305-4f00-8281-40c5a72872f3",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "a8ec3a6c-4437-472c-a5ae-bf5ec5eb3c37",
+        "partitions": [
+          {
+            "name": "marts fct_commandes",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_fct_commandes = Source{[Schema=\"marts\",Item=\"fct_commandes\"]}[Data]",
+                "in",
+                "    marts_fct_commandes"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "lignes_commande",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_commande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c21a3ed0-81c2-4152-aea6-a83a1351b989",
+            "sourceColumn": "id_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "numero_ligne",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ad9c832e-e733-4d2b-a006-b261954b72ec",
+            "sourceColumn": "numero_ligne",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "id_produit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4c2d54e7-50c8-4360-a4cf-30e13ca3a8e2",
+            "sourceColumn": "id_produit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_vendeur",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "54211598-9dc9-4479-83fa-0ff45078478f",
+            "sourceColumn": "id_vendeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_client",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1e6fc8f7-04f8-41b4-ad40-ca3c71cf256a",
+            "sourceColumn": "id_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jour_achat",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "7781cd0b-6f43-4936-9fb1-e91eca38e2ec",
+            "sourceColumn": "jour_achat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "statut_groupe",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ed0cd6d4-ccfa-4b7f-bb2f-da3cb1053c5f",
+            "sourceColumn": "statut_groupe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "en_retard",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "897ce157-30ed-424d-b05e-3c3b1bde23b1",
+            "sourceColumn": "en_retard",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "78f97612-4201-4953-aa6c-d940fd11093b",
+            "sourceColumn": "note",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6ee283a8-c393-4ac0-92d5-81c8d9fb0925",
+            "sourceColumn": "categorie",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "famille",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "aeea024a-172e-44b5-b453-dda7d9ef85ed",
+            "sourceColumn": "famille",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prix",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "c0134733-7482-43a1-9c82-5839693dfc20",
+            "sourceColumn": "prix",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "frais_port",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "b7977297-0c34-40ae-ac80-c5bc0bebd576",
+            "sourceColumn": "frais_port",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dans_periode_analyse",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "311a6241-e3f1-4a61-81f4-8b07472e2f10",
+            "sourceColumn": "dans_periode_analyse",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c75aa54f-37bc-4248-9f8c-1136cfab33bc",
+        "partitions": [
+          {
+            "name": "marts fct_lignes_commande",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_fct_lignes_commande = Source{[Schema=\"marts\",Item=\"fct_lignes_commande\"]}[Data]",
+                "in",
+                "    marts_fct_lignes_commande"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "ventes_quotidiennes",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "b263048d-9598-4b5b-bdd3-aa34bcd84222",
+            "sourceColumn": "jour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "commandes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5d4210a4-36c3-4c91-9578-88cd2efa48fc",
+            "sourceColumn": "commandes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "chiffre_affaires",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "d0abf33a-974f-4199-8acf-6ae27f4ce05d",
+            "sourceColumn": "chiffre_affaires",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "jour_semaine",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0e05d5d7-a584-4431-9dd4-be4a28ae9ae5",
+            "sourceColumn": "jour_semaine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ferie",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "2223b7c5-f880-4161-95b3-9e2028b74a2f",
+            "sourceColumn": "ferie",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "evenement_commercial",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "4e349142-45cb-4e27-8cbe-06ee76180ada",
+            "sourceColumn": "evenement_commercial",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dans_periode_analyse",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "e2ddef04-980f-4622-a88e-71df8d7ed1d0",
+            "sourceColumn": "dans_periode_analyse",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ece6a5e2-6d68-4f80-97b4-9c367a0f13da",
+        "partitions": [
+          {
+            "name": "marts ventes_quotidiennes",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost\", \"olist\"),",
+                "    marts_ventes_quotidiennes = Source{[Schema=\"marts\",Item=\"ventes_quotidiennes\"]}[Data]",
+                "in",
+                "    marts_ventes_quotidiennes"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Mesures",
+        "columns": [
+          {
+            "name": "Value",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "683847c2-d411-47fa-bf2b-bae7cf937b70",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "1f922fab-c6ab-405c-84ab-b8d780f94450",
+        "measures": [
+          {
+            "name": "Chiffre d'affaires",
+            "expression": "SUM ( commandes[chiffre_affaires] )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "8ac00c10-fe5a-409a-9852-80130d89334a"
+          },
+          {
+            "name": "Chiffre d'affaires perdu",
+            "expression": "SUM ( commandes[chiffre_affaires_perdu] )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "53c9e253-017f-4b65-97fd-b55adef5fa1e"
+          },
+          {
+            "name": "Part du CA perdu",
+            "expression": "DIVIDE ( [Chiffre d'affaires perdu], [Chiffre d'affaires] + [Chiffre d'affaires perdu] )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "1171fcc4-3f0f-43ee-bcd0-ba0b34b33d47"
+          },
+          {
+            "name": "Commandes",
+            "expression": "CALCULATE ( COUNTROWS ( commandes ), commandes[statut_groupe] <> \"Perdue\" )",
+            "formatString": "#,0",
+            "lineageTag": "9c7d7b73-66f6-422c-ab79-c6a2b398cde5"
+          },
+          {
+            "name": "Commandes perdues",
+            "expression": "CALCULATE ( COUNTROWS ( commandes ), commandes[statut_groupe] = \"Perdue\" )",
+            "formatString": "#,0",
+            "lineageTag": "5f62aaac-c432-4700-804c-aef3427821f5"
+          },
+          {
+            "name": "Part des commandes perdues",
+            "expression": "DIVIDE ( [Commandes perdues], [Commandes] + [Commandes perdues] )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "4c0a2d92-1219-413d-9dd5-5c1d6d7e60de"
+          },
+          {
+            "name": "Part des pertes sans article",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( commandes ), commandes[statut_groupe] = \"Perdue\", commandes[a_des_articles] = FALSE () ), [Commandes perdues] )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "0245da4c-6186-45e8-ba0a-3285ac388262"
+          },
+          {
+            "name": "Panier moyen",
+            "expression": "DIVIDE ( [Chiffre d'affaires], [Commandes] )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "8ca682db-161a-4669-ab05-72e1c0664daf"
+          },
+          {
+            "name": "Clients acheteurs",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( commandes[id_client] ), commandes[statut_groupe] <> \"Perdue\" )",
+            "formatString": "#,0",
+            "lineageTag": "2a00091a-9b24-4439-9baf-ef041838fcbf"
+          },
+          {
+            "name": "Note moyenne",
+            "expression": "AVERAGE ( commandes[note] )",
+            "formatString": "0.0",
+            "lineageTag": "7dd61161-9cf9-4199-b044-bad46dab3d4e"
+          },
+          {
+            "name": "Part d'avis négatifs",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( commandes ), commandes[avis_negatif] = TRUE () ), CALCULATE ( COUNTROWS ( commandes ), NOT ISBLANK ( commandes[note] ) ) )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "8b02f796-4d97-427f-b7cd-5cd9c5b6d942"
+          },
+          {
+            "name": "Commandes livrées suivies",
+            "expression": "CALCULATE ( COUNTROWS ( commandes ), commandes[livraison] <> \"Non livrée\" )",
+            "formatString": "#,0",
+            "lineageTag": "89f38a9a-fbe9-45a3-a996-ff9386f61616"
+          },
+          {
+            "name": "Taux de retard",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( commandes ), commandes[livraison] = \"En retard\" ), [Commandes livrées suivies] )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "c953a79c-c589-44cd-848a-9616deddf09a"
+          },
+          {
+            "name": "Délai médian",
+            "expression": "MEDIAN ( commandes[delai_livraison_jours] )",
+            "formatString": "0.0\" j\"",
+            "lineageTag": "9f07df84-c015-4a70-8124-a8cac66f3d07"
+          },
+          {
+            "name": "Note si retard",
+            "expression": "CALCULATE ( [Note moyenne], commandes[livraison] = \"En retard\" )",
+            "formatString": "0.0",
+            "lineageTag": "ead44422-9160-411a-a92a-32fb7641ddd0"
+          },
+          {
+            "name": "Note si à l'heure",
+            "expression": "CALCULATE ( [Note moyenne], commandes[livraison] = \"À l'heure\" )",
+            "formatString": "0.0",
+            "lineageTag": "ce7024f2-fea6-4563-b6ae-3d74d7a7d9ce"
+          },
+          {
+            "name": "Commandes perdues (articles connus)",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( lignes_commande[id_commande] ), lignes_commande[statut_groupe] = \"Perdue\" )",
+            "formatString": "#,0",
+            "lineageTag": "ad2a6ea5-d6e6-4c1d-9914-1f0cf3fee292"
+          },
+          {
+            "name": "CA des articles",
+            "expression": "CALCULATE ( SUM ( lignes_commande[prix] ), lignes_commande[statut_groupe] <> \"Perdue\" )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "a787ae7d-70f8-4f79-aa46-35de308117f3"
+          },
+          {
+            "name": "Part du CA (famille)",
+            "expression": "DIVIDE ( [CA des articles], CALCULATE ( [CA des articles], ALLSELECTED ( lignes_commande[famille] ) ) )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "7b496c49-6e10-487c-8dc5-1a630189f41c"
+          },
+          {
+            "name": "Dernier jour analysé",
+            "expression": "CALCULATE ( MAX ( commandes[jour_achat] ), REMOVEFILTERS (), commandes[dans_periode_analyse] = TRUE () )",
+            "formatString": "dd/mm/yyyy",
+            "lineageTag": "7c5303fd-95c9-496a-8156-f59bca1bed33"
+          },
+          {
+            "name": "CA comparable",
+            "expression": "VAR fin = [Dernier jour analysé] RETURN CALCULATE ( [Chiffre d'affaires], KEEPFILTERS ( calendrier[jour] <= fin ) )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "6c74ebd6-7083-4a3b-8efa-c86522f1c182"
+          },
+          {
+            "name": "CA année précédente",
+            "expression": "VAR fin = [Dernier jour analysé] VAR jours = FILTER ( VALUES ( calendrier[jour] ), calendrier[jour] <= fin ) RETURN CALCULATE ( [Chiffre d'affaires], SAMEPERIODLASTYEAR ( jours ) )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "de80908b-973b-4951-8017-15f6bf2d1c86"
+          },
+          {
+            "name": "Évolution du CA",
+            "expression": "DIVIDE ( [CA comparable] - [CA année précédente], [CA année précédente] )",
+            "formatString": "+0 %;-0 %;0 %",
+            "lineageTag": "49fe8d95-71c4-407a-9675-04f61bd97654"
+          },
+          {
+            "name": "Clients",
+            "expression": "COUNTROWS ( clients )",
+            "formatString": "#,0",
+            "lineageTag": "f72ef488-179c-4dbf-828e-90ec17debc85"
+          },
+          {
+            "name": "Taux de réachat",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( clients ), clients[est_revenu] = TRUE () ), COUNTROWS ( clients ) )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "ec578134-223d-433b-a67a-603abe627de1"
+          },
+          {
+            "name": "Part d'acheteurs uniques",
+            "expression": "1 - [Taux de réachat]",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "3508d03c-4968-4707-9a5c-f07000e6df49"
+          },
+          {
+            "name": "CA moyen par client",
+            "expression": "DIVIDE ( SUM ( clients[chiffre_affaires] ), COUNTROWS ( clients ) )",
+            "formatString": "#,0\" R$\"",
+            "lineageTag": "c5e83d4b-b7e2-4eb3-a886-8df3c0839d0a"
+          },
+          {
+            "name": "Réachat après un retard",
+            "expression": "CALCULATE ( [Taux de réachat], clients[premiere_livraison] = \"En retard\" )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "5e901943-38ce-4319-a2f4-0ec8e487fc34"
+          },
+          {
+            "name": "Réachat sans retard",
+            "expression": "CALCULATE ( [Taux de réachat], clients[premiere_livraison] = \"À l'heure\" )",
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "c013c72e-7f5c-4c81-b2db-8562427dd343"
+          },
+          {
+            "name": "Couleur livraison",
+            "expression": "IF ( SELECTEDVALUE ( commandes[livraison] ) = \"En retard\", \"#C2410C\", \"#2F5BEA\" )",
+            "lineageTag": "61c7aa18-6b39-49e9-9b06-4faab88d529d"
+          },
+          {
+            "name": "Couleur première livraison",
+            "expression": "IF ( SELECTEDVALUE ( clients[premiere_livraison] ) = \"En retard\", \"#C2410C\", \"#2F5BEA\" )",
+            "lineageTag": "6cb8eb3e-629c-4045-896e-efc387e1fc69"
+          },
+          {
+            "name": "Couleur première note",
+            "expression": "IF ( SELECTEDVALUE ( clients[premiere_note] ) <= 2, \"#C2410C\", \"#2F5BEA\" )",
+            "lineageTag": "700af82b-4260-49e7-b151-3e7b9f0ef8b7"
+          },
+          {
+            "name": "Période",
+            "expression": "IF ( HASONEVALUE ( calendrier[annee] ), \"en \" & VALUES ( calendrier[annee] ), \"de 2016 à 2018\" )",
+            "lineageTag": "354de88c-89f1-4b85-a3f4-6cc96169a599"
+          },
+          {
+            "name": "Titre vue",
+            "expression": "\"Olist : \" & FORMAT ( [Chiffre d'affaires] / 1000000, \"0.0\" ) & \" millions de R$ de ventes \" & [Période]",
+            "lineageTag": "5b4c0393-6733-4e69-92d4-9ac3d98af8ae"
+          },
+          {
+            "name": "Sous-titre vue",
+            "expression": "FORMAT ( [Commandes], \"#,0\" ) & \" commandes, panier moyen de \" & FORMAT ( [Panier moyen], \"0\" ) & \" R$, note moyenne de \" & FORMAT ( [Note moyenne], \"0.0\" ) & \" sur 5\" & IF ( SELECTEDVALUE ( calendrier[annee] ) = 2018, \". Ventes de janvier à août : \" & FORMAT ( [Évolution du CA], \"+0 %;-0 %\" ) & \" par rapport à 2017.\", \".\" )",
+            "lineageTag": "7ac017ad-e866-4c6a-8298-b315e9b282dc"
+          },
+          {
+            "name": "Texte perte",
+            "expression": "FORMAT ( [Chiffre d'affaires perdu], \"#,0\" ) & \" R$ annulés ou indisponibles\"",
+            "lineageTag": "c88702e9-3fbe-4e8e-a2c5-75b52d93ae34"
+          },
+          {
+            "name": "Texte retard",
+            "expression": "\"Note : \" & FORMAT ( [Note si retard], \"0.0\" ) & \" en retard, \" & FORMAT ( [Note si à l'heure], \"0.0\" ) & \" à l'heure\"",
+            "lineageTag": "a5b86845-5f82-408c-8880-aa5fed29e123"
+          },
+          {
+            "name": "Texte réachat",
+            "expression": "FORMAT ( [Clients], \"#,0\" ) & \" clients sur toute la période\"",
+            "lineageTag": "8fe26296-8b13-4ada-8ffc-076073c43e0d"
+          },
+          {
+            "name": "Titre pertes",
+            "expression": "\"Ventes perdues : \" & FORMAT ( [Chiffre d'affaires perdu], \"#,0\" ) & \" R$, soit \" & FORMAT ( [Part du CA perdu], \"0.0 %\" ) & \" du total\"",
+            "lineageTag": "7b13c8a1-71a6-4ebc-8d7d-7fc495c61faf"
+          },
+          {
+            "name": "Sous-titre pertes",
+            "expression": "FORMAT ( [Commandes perdues], \"#,0\" ) & \" commandes annulées ou indisponibles \" & [Période] & \". Pour \" & FORMAT ( [Part des pertes sans article], \"0 %\" ) & \" d'entre elles, aucun article n'est enregistré : on ne sait pas ce qui a été perdu.\"",
+            "lineageTag": "fe2774ed-ee4a-486f-8f49-11220b09ae33"
+          },
+          {
+            "name": "Titre livraison",
+            "expression": "\"En retard, la note moyenne tombe de \" & FORMAT ( [Note si à l'heure], \"0.0\" ) & \" à \" & FORMAT ( [Note si retard], \"0.0\" )",
+            "lineageTag": "f6b837cd-be74-4c27-a7dc-fb58f858a5c6"
+          },
+          {
+            "name": "Sous-titre livraison",
+            "expression": "FORMAT ( [Taux de retard], \"0.0 %\" ) & \" des commandes livrées arrivent après la date promise \" & [Période] & \". Délai médian de livraison : \" & FORMAT ( [Délai médian], \"0\" ) & \" jours.\"",
+            "lineageTag": "7ee8f6da-1089-4f2e-b671-b824802ee179"
+          },
+          {
+            "name": "Titre clients",
+            "expression": "FORMAT ( [Part d'acheteurs uniques], \"0 %\" ) & \" des clients n'achètent qu'une seule fois\"",
+            "lineageTag": "6a4ac774-777e-4764-8d4c-c82e86155b09"
+          },
+          {
+            "name": "Sous-titre clients",
+            "expression": "\"Sur toute la période. Après une première livraison en retard, \" & FORMAT ( [Réachat après un retard], \"0.0 %\" ) & \" des clients reviennent, contre \" & FORMAT ( [Réachat sans retard], \"0.0 %\" ) & \" quand elle arrive à l'heure.\"",
+            "lineageTag": "af82ace0-f787-4996-be55-c26a60cd1475"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Mesures",
+            "mode": "import",
+            "source": {
+              "expression": "{ BLANK () }",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
