@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_commandes
+    description: "Commandes typées, statut regroupé (Livrée, En cours, Perdue) et indicateurs de qualité."
+    columns:
+      - name: id_commande
+        data_tests: [unique, not_null]
+      - name: statut
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'canceled', 'unavailable', 'invoiced', 'processing', 'created', 'approved']
+      - name: date_achat
+        data_tests: [not_null]
+
+  - name: stg_lignes_commande
+    columns:
+      - name: id_commande
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_commandes')
+                field: id_commande
+      - name: prix
+        data_tests: [not_null, positif]
+      - name: frais_port
+        data_tests: [positif]
+
+  - name: stg_paiements
+    columns:
+      - name: montant
+        data_tests: [positif]
+
+  - name: stg_avis
+    description: "Clé (id_avis, id_commande) : un même avis peut porter sur plusieurs commandes."
+    columns:
+      - name: note
+        data_tests:
+          - not_null
+          - dans_plage:
+              arguments: {min_value: 1, max_value: 5}
+
+  - name: stg_clients
+    columns:
+      - name: id_client_commande
+        data_tests: [unique, not_null]
+      - name: id_client
+        data_tests: [not_null]
+      - name: code_etat
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('etats')
+                field: code_etat
+
+  - name: stg_produits
+    columns:
+      - name: id_produit
+        data_tests: [unique, not_null]
+      - name: categorie
+        description: "Toutes les catégories doivent avoir une traduction française."
+        data_tests: [not_null]
+
+  - name: stg_geolocalisation
+    columns:
+      - name: code_postal
+        data_tests: [unique]
+
+  - name: int_note_commande
+    columns:
+      - name: id_commande
+        data_tests: [unique]
+
+  - name: fct_commandes
+    description: "Une ligne par commande. Chiffre d'affaires hors frais de port ; chiffre d'affaires perdu = montant payé des commandes annulées ou indisponibles."
+    columns:
+      - name: id_commande
+        data_tests: [unique, not_null]
+      - name: id_client
+        data_tests: [not_null]
+      - name: chiffre_affaires
+        data_tests: [positif]
+      - name: chiffre_affaires_perdu
+        data_tests: [positif]
+      - name: delai_livraison_jours
+        data_tests: [positif]
+
+  - name: fct_lignes_commande
+    columns:
+      - name: id_produit
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_produits')
+                field: id_produit
+      - name: id_vendeur
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_vendeurs')
+                field: id_vendeur
+
+  - name: dim_clients
+    description: "Une ligne par client réel ayant au moins une commande non perdue, avec segment RFM."
+    columns:
+      - name: id_client
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests: [not_null]
+
+  - name: dim_date
+    columns:
+      - name: jour
+        data_tests: [unique, not_null]
+
+  - name: ventes_quotidiennes
+    columns:
+      - name: jour
+        data_tests: [unique, not_null]
+      - name: chiffre_affaires
+        data_tests: [positif]

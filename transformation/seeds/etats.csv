@@ -1,0 +1,28 @@
+code_etat,nom_etat,region
+AC,Acre,Nord
+AL,Alagoas,Nord-Est
+AP,Amapá,Nord
+AM,Amazonas,Nord
+BA,Bahia,Nord-Est
+CE,Ceará,Nord-Est
+DF,District fédéral,Centre-Ouest
+ES,Espírito Santo,Sud-Est
+GO,Goiás,Centre-Ouest
+MA,Maranhão,Nord-Est
+MT,Mato Grosso,Centre-Ouest
+MS,Mato Grosso do Sul,Centre-Ouest
+MG,Minas Gerais,Sud-Est
+PA,Pará,Nord
+PB,Paraíba,Nord-Est
+PR,Paraná,Sud
+PE,Pernambuco,Nord-Est
+PI,Piauí,Nord-Est
+RJ,Rio de Janeiro,Sud-Est
+RN,Rio Grande do Norte,Nord-Est
+RS,Rio Grande do Sul,Sud
+RO,Rondônia,Nord
+RR,Roraima,Nord
+SC,Santa Catarina,Sud
+SP,São Paulo,Sud-Est
+SE,Sergipe,Nord-Est
+TO,Tocantins,Nord

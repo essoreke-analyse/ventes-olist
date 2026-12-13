@@ -1,0 +1,33 @@
+name: ventes_olist
+version: "1.0.0"
+config-version: 2
+
+flags:
+  send_anonymous_usage_stats: false
+profile: ventes_olist
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# Période retenue pour les tendances et la prévision (voir docs/journal_qualite.md)
+vars:
+  debut_analyse: "2017-01-01"
+  fin_analyse: "2018-08-31"
+
+models:
+  ventes_olist:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  ventes_olist:
+    +schema: referentiel

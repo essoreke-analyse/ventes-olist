@@ -1,0 +1,14 @@
+# Les paramètres de connexion viennent des variables d'environnement, chargées depuis .env
+# (voir charger_env.ps1). Aucun mot de passe n'est écrit ici.
+ventes_olist:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | as_number }}"
+      user: "{{ env_var('PGUSER', 'postgres') }}"
+      password: "{{ env_var('PGPASSWORD') }}"
+      dbname: "{{ env_var('PGDATABASE', 'olist') }}"
+      schema: dbt
+      threads: 4

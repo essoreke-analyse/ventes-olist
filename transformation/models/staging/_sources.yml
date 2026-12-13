@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: brut
+    description: "Fichiers Olist chargés tels quels par ingestion/charger_postgres.py (toutes les colonnes en texte)."
+    schema: brut
+    tables:
+      - name: commandes
+      - name: lignes_commande
+      - name: paiements
+      - name: avis
+      - name: clients
+      - name: produits
+      - name: vendeurs
+      - name: geolocalisation
+      - name: traduction_categories
