@@ -16,6 +16,8 @@ Cadrage complet dans [`docs/cadrage_projet.md`](docs/cadrage_projet.md).
 
 ![Page Livraison et avis](docs/captures/livraison.png)
 
+Pas de Power BI sous la main ? Les six pages du tableau de bord sont visibles en PDF : [ouvrir le PDF](docs/captures/tableau_de_bord.pdf?raw=true).
+
 ## Données
 
 *Brazilian E-Commerce Public Dataset by Olist* (Kaggle) : environ 100 000 commandes réelles et anonymisées, de 2016 à 2018, en 9 fichiers reliés. Licence CC BY-NC-SA 4.0. Les fichiers ne sont pas republiés ici : les télécharger sur Kaggle et les placer dans `data/`.
