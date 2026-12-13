@@ -14,7 +14,7 @@ macro-paths: ["macros"]
 # Période retenue pour les tendances et la prévision (voir docs/journal_qualite.md)
 vars:
   debut_analyse: "2017-01-01"
-  fin_analyse: "2018-08-31"
+  fin_analyse: "2018-08-21"
 
 models:
   ventes_olist:

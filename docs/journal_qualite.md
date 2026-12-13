@@ -13,7 +13,9 @@ Les 9 fichiers sont complets : colonnes attendues, encodage UTF-8, et même nomb
 
 Les commandes vont du 4 septembre 2016 au 17 octobre 2018, mais les extrémités sont presque vides : 4 commandes en septembre 2016, aucune en novembre 2016, 1 en décembre 2016, puis 16 en septembre 2018 et 4 en octobre 2018.
 
-**Décision.** Les analyses de tendance et la prévision utilisent janvier 2017 à août 2018 (20 mois). Les autres commandes restent dans la base et dans les totaux, avec un indicateur `dans_periode_analyse`.
+**Fin d'extraction tronquée (découverte pendant la prévision).** Les commandes quotidiennes, stables autour de 250 par jour, chutent à partir du 22 août 2018 jusqu'à zéro le 30 août. Ce n'est pas une baisse réelle de l'activité : l'extraction s'arrête en cours de route. Avant cette correction, les dernières fenêtres de validation et la prévision apprenaient cette fausse chute (la prévision de septembre tombait à 3 000 R$ par jour au lieu d'environ 25 000).
+
+**Décision.** Les analyses de tendance et la prévision utilisent du 1er janvier 2017 au 21 août 2018, dernier jour aux données complètes (variable `fin_analyse` de dbt). Les autres commandes restent dans la base et dans les totaux, avec un indicateur `dans_periode_analyse`.
 
 ### Commandes annulées ou indisponibles sans articles
 
